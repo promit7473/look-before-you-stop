@@ -116,8 +116,11 @@
     <li><b>Per-operator calibration.</b> Calibrating the alarm threshold on each operator's own first demonstrations
     lowers the worst operator's missed-hazard rate from 38.7% to 30.2% at a 10% target; operators still drift between
     early and late demonstrations.</li>
-    <li><b>Learning from its own interventions.</b> Retraining the safety critic on the states the speed governor
-    itself visits. <span class="tag">coming soon</span></li>
+    <li><b>Learning from its own interventions.</b> In closed loop the speed governor drives the robot off the
+    demonstrated states, and the plan-aware and state-only critics end up on par. We branch 1,288 states the governor
+    itself visits at every speed and retrain both critics (one round of DAgger-style aggregation). At 80% of the
+    demonstration executed, the plan-aware governor then has 0.81 s of hazard time per episode against 0.92 s for the
+    state-only one: a gap in its favour, though its 95% interval still just includes zero.</li>
   </ul>
 </section>
 
