@@ -86,7 +86,8 @@
   <h2>Results</h2>
   <figure><img src="figures/fig_results.webp" alt="Held-out AUROC and unsafe outcomes" loading="lazy">
   <figcaption><b>Reading the plan helps on held-out operators.</b> (a) AUROC per intervention, fold means and the four
-  folds. (b) Unsafe futures as the decision threshold varies; lower is better.</figcaption></figure>
+  folds. (b) Unsafe futures as the decision threshold varies; lower is better. Freezing the legs lowers it further;
+  the green region is unreachable without knowing every outcome.</figcaption></figure>
   <div class="two">
     <figure><img src="figures/fig_insight.webp" alt="Where the plan matters" loading="lazy">
     <figcaption><b>Where it matters.</b> The gain comes from plans that start walking: the dominant hazard is the
@@ -95,9 +96,10 @@
     <figcaption><b>Closed loop.</b> Hazard time against the share of the demonstration executed, with the monitor in
     the loop at every chunk boundary.</figcaption></figure>
   </div>
-  <figure class="narrow"><img src="figures/fig_governor.webp" alt="Learned speed governor" loading="lazy">
+  <figure><img src="figures/fig_governor.webp" alt="Learned speed governor" loading="lazy">
   <figcaption><b>Learned speed governor.</b> Viewing the monitor as a safety critic over speed factors gives a governor
-  that runs safe plans faster and slows or stops the risky ones. (a) One decision per state. (b) In closed loop.</figcaption></figure>
+  that runs safe plans faster and slows or stops the risky ones. (a) One decision per state. (b) In closed loop.
+  (c) After retraining the critics on the states the governor itself visits.</figcaption></figure>
   <p class="note">We report negative results too: in closed loop the plan-aware and state-only critics are on par
   for the governor, and a governor that may slow down but never stop does not replace stopping.</p>
 </section>
