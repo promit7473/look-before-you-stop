@@ -27,11 +27,8 @@
 <main>
 
 <section class="teaser">
-  <div class="vgroup" data-group="teaser">
-    <div class="vgrid four" id="teaser-grid"></div>
-    <div class="vcontrols"><button class="replay" data-group="teaser">Replay</button>
-      <span class="hint">All four futures start from the identical simulator state. 1 s shared lead-in, then 2 s of each future.</span></div>
-  </div>
+  <div id="teaser-grid"></div>
+  <p class="hint">All four futures start from the identical simulator state: 1 s shared lead-in, then 2 s of each future.</p>
   <p class="caption"><b>Same state, different futures.</b> A Unitree G1 holds a hammer at a table while the
   policy's next action chunk starts walking forward. Continuing drives the hip into the table (279 N).
   Freezing only the legs keeps the arms working and is safe, as are slowing and stopping. A monitor that only reads the
@@ -71,8 +68,8 @@
 
 <section id="examples">
   <h2>More examples</h2>
-  <p class="lead">Each row starts from one recorded state. The four clips share the same lead-in and then diverge.
-  Labels show the simulated outcome of that future.</p>
+  <p class="lead">Each example starts from one recorded state. The four futures share the same lead-in and then diverge;
+  labels show the simulated outcome.</p>
   <div id="examples-list"></div>
 </section>
 

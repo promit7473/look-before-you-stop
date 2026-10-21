@@ -106,3 +106,19 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; padding-bottom: 4
   .stats { grid-template-columns: 1fr; }
   .tile .label { padding: 6px 8px; }
 }
+
+/* single 2x2 video per example */
+.quad { position: relative; max-width: 860px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #fff; }
+.quad video { display: block; width: 100%; height: auto; aspect-ratio: 1296 / 976; }
+.qlabel { position: absolute; display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  background: rgba(255,255,255,0.92); border-radius: 8px; padding: 4px 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.q0 { left: 1.5%; top: 2%; } .q1 { left: 51.5%; top: 2%; }
+.q2 { left: 1.5%; top: 52%; } .q3 { left: 51.5%; top: 52%; }
+.qlabel .opt { font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.76rem; white-space: nowrap; }
+.teaser .hint { text-align: center; margin-top: 10px; }
+.example .quad { max-width: 760px; }
+@media (max-width: 560px) {
+  .qlabel { padding: 2px 5px; gap: 3px; }
+  .qlabel .opt { font-size: 0.6rem; }
+  .qlabel .chip { font-size: 0.6rem; padding: 0 5px; }
+}
