@@ -100,8 +100,9 @@
   <figcaption><b>Learned speed governor.</b> Viewing the monitor as a safety critic over speed factors gives a governor
   that runs safe plans faster and slows or stops the risky ones. (a) One decision per state. (b) In closed loop.
   (c) After retraining the critics on the states the governor itself visits.</figcaption></figure>
-  <p class="note">We report negative results too: in closed loop the plan-aware and state-only critics are on par
-  for the governor, and a governor that may slow down but never stop does not replace stopping.</p>
+  <p class="note">We report negative results too: in closed loop the plan-aware and state-only critics start on par
+  for the governor, and retraining on its own states opens a gap that is not yet significant; a governor that may
+  slow down but never stop does not replace stopping.</p>
 </section>
 
 <section>
