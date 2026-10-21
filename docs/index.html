@@ -103,11 +103,21 @@
 </section>
 
 <section>
-  <h2>In progress</h2>
+  <h2>Controlled tests</h2>
   <ul class="soon-list">
-    <li><b>Same state, different plans.</b> Controlled test: identical states with edited walking plans, to measure how well the critic ranks plans. <span class="tag">coming soon</span></li>
-    <li><b>Scene-aware look-ahead.</b> Adding clearance to nearby obstacles along the planned path. <span class="tag">coming soon</span></li>
-    <li><b>Per-operator guarantees.</b> Conformal risk bounds for each held-out operator. <span class="tag">coming soon</span></li>
+    <li><b>Same state, different plans.</b> From the identical state we keep the arm plan and only edit the walking
+    command. In 40.2% of 9,259 states the outcome depends on which plan runs. A state-only monitor cannot tell these
+    plans apart; the plan-aware critic, trained only on demonstrated plans of other operators, ranks the unsafe plan
+    as riskier in 89.8% of 17,385 such pairs, and the plan it rates safest is safe in 93.5% of states (random plan: 67.9%).</li>
+    <li><b>Scene-aware look-ahead.</b> Adding the distance from the hips, knees, pelvis and torso to nearby obstacles
+    barely helps a state-only monitor (AUROC 0.65 &rarr; 0.68). Adding how far the planned walk moves the body towards
+    them does (0.83), and with the full plan the critic reaches 0.85: what predicts a hazard is where the plan takes
+    the body relative to its surroundings.</li>
+    <li><b>Per-operator calibration.</b> Calibrating the alarm threshold on each operator's own first demonstrations
+    lowers the worst operator's missed-hazard rate from 41.5% to 26.4% at a 10% target; operators still drift between
+    early and late demonstrations.</li>
+    <li><b>Learning from its own interventions.</b> Retraining the safety critic on the states the speed governor
+    itself visits. <span class="tag">coming soon</span></li>
   </ul>
 </section>
 
