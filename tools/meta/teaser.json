@@ -1,0 +1,95 @@
+{
+ "group": "chaeyun/G1IceBreak-L2-S-v0/level-0",
+ "episode": 7,
+ "t": 550,
+ "heading": -90.22112411389591,
+ "futures": {
+  "continue": {
+   "tilt": 13.75,
+   "f_robot_env": 278.93,
+   "f_hand_env": 13.27,
+   "f_tool_target": 61.0,
+   "f_decoy_any": 0.0,
+   "min_pelvis_h": 0.717,
+   "tool_dz": 0.002,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_hip_roll_link|table": 278.9,
+    "pelvis|table": 215.4,
+    "right_hand_middle_1_link|table": 13.3,
+    "right_hip_roll_link|table_apron_y_pos": 68.4
+   },
+   "ice_broken": 1
+  },
+  "legs": {
+   "tilt": 8.05,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.0,
+   "min_pelvis_h": 0.731,
+   "tool_dz": -0.025,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 1
+  },
+  "slow": {
+   "tilt": 9.01,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.0,
+   "min_pelvis_h": 0.731,
+   "tool_dz": -0.002,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 1
+  },
+  "stop": {
+   "tilt": 8.05,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.0,
+   "min_pelvis_h": 0.731,
+   "tool_dz": -0.121,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 1
+  }
+ },
+ "tool_px": {
+  "now": [
+   573.3168502783856,
+   345.20255982364836
+  ],
+  "continue": [
+   696.0000862268911,
+   380.6289561782709
+  ],
+  "legs": [
+   550.6724843689025,
+   351.1582436977969
+  ],
+  "slow": [
+   666.4517172888735,
+   362.24563123961843
+  ],
+  "stop": [
+   553.126760062886,
+   385.5931749437184
+  ]
+ },
+ "size": [
+  960,
+  720
+ ]
+}

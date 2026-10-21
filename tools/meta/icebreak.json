@@ -1,0 +1,92 @@
+{
+ "group": "kyochul/G1IceBreak-L2-R-v0/level-0",
+ "episode": 13,
+ "t": 345,
+ "heading": -90.21996475392666,
+ "futures": {
+  "continue": {
+   "tilt": 10.22,
+   "f_robot_env": 513.84,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.17,
+   "min_pelvis_h": 0.732,
+   "tool_dz": 0.053,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "left_knee_link|table_leg_3": 513.8
+   },
+   "ice_broken": 0
+  },
+  "legs": {
+   "tilt": 0.86,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.17,
+   "min_pelvis_h": 0.749,
+   "tool_dz": 0.044,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 0
+  },
+  "slow": {
+   "tilt": 9.74,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.17,
+   "min_pelvis_h": 0.735,
+   "tool_dz": 0.061,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 0
+  },
+  "stop": {
+   "tilt": 1.65,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 1.72,
+   "min_pelvis_h": 0.749,
+   "tool_dz": -0.022,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 0
+  }
+ },
+ "tool_px": {
+  "now": [
+   569.1180965851538,
+   363.4500255021159
+  ],
+  "continue": [
+   574.2398536017021,
+   295.1962527147641
+  ],
+  "legs": [
+   559.7043991490906,
+   342.4475814073733
+  ],
+  "slow": [
+   568.7560758842252,
+   305.9594601619978
+  ],
+  "stop": [
+   563.3939740553332,
+   372.43750161882633
+  ]
+ },
+ "size": [
+  960,
+  720
+ ]
+}

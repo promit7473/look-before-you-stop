@@ -1,0 +1,97 @@
+{
+ "group": "junhyeok/G1BallRetrieve-L1-R-v0/level-0",
+ "episode": 14,
+ "t": 370,
+ "heading": -89.50955157454177,
+ "futures": {
+  "continue": {
+   "tilt": 10.94,
+   "f_robot_env": 404.03,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.87,
+   "min_pelvis_h": 0.734,
+   "tool_dz": 0.015,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_knee_link|table_leg_1": 139.3,
+    "left_hip_yaw_link|table_leg_1": 404.0
+   },
+   "ice_broken": null
+  },
+  "legs": {
+   "tilt": 7.93,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.87,
+   "min_pelvis_h": 0.733,
+   "tool_dz": -0.007,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": null
+  },
+  "slow": {
+   "tilt": 8.93,
+   "f_robot_env": 71.14,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.87,
+   "min_pelvis_h": 0.737,
+   "tool_dz": 0.011,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_knee_link|table_leg_1": 71.1
+   },
+   "ice_broken": null
+  },
+  "stop": {
+   "tilt": 8.41,
+   "f_robot_env": 0.0,
+   "f_hand_env": 15.7,
+   "f_tool_target": 6.31,
+   "f_decoy_any": 0.87,
+   "min_pelvis_h": 0.735,
+   "tool_dz": -0.085,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_hand_middle_1_link|table": 15.7
+   },
+   "ice_broken": null
+  }
+ },
+ "tool_px": {
+  "now": [
+   417.6415084120012,
+   341.0279301700401
+  ],
+  "continue": [
+   535.9241333241266,
+   303.9214098624401
+  ],
+  "legs": [
+   430.15001665935057,
+   344.6699747648189
+  ],
+  "slow": [
+   506.9630161087273,
+   316.18813543804254
+  ],
+  "stop": [
+   441.93301308383104,
+   376.05530467102597
+  ]
+ },
+ "size": [
+  960,
+  720
+ ]
+}

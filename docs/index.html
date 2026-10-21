@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look Before You Stop</title>
+<meta name="description" content="Action-conditioned safe-stoppability for humanoid tool use: the safe intervention depends on what the policy is about to do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1>Look Before You Stop</h1>
+  <p class="subtitle">Action-Conditioned Safe-Stoppability for Humanoid Tool Use</p>
+  <p class="authors"><a href="https://promit7473.github.io/">Meraj Hossain Promit</a></p>
+  <div class="buttons">
+    <span class="btn soon" title="Coming soon">Paper <em>soon</em></span>
+    <span class="btn soon" title="Coming soon">arXiv <em>soon</em></span>
+    <span class="btn soon" title="Coming soon">Code <em>soon</em></span>
+    <a class="btn" href="#examples">Videos</a>
+  </div>
+</header>
+
+<main>
+
+<section class="teaser">
+  <div class="vgroup" data-group="teaser">
+    <div class="vgrid four" id="teaser-grid"></div>
+    <div class="vcontrols"><button class="replay" data-group="teaser">Replay</button>
+      <span class="hint">All four futures start from the identical simulator state. 1 s shared lead-in, then 2 s of each future.</span></div>
+  </div>
+  <p class="caption"><b>Same state, different futures.</b> A Unitree G1 holds a hammer at a table while the
+  policy's next action chunk starts walking forward. Continuing drives the hip into the table (279 N).
+  Freezing only the legs keeps the arms working and is safe, as are slowing and stopping. A monitor that only reads the
+  current state cannot tell these apart; a monitor that also reads the planned chunk can.</p>
+</section>
+
+<section>
+  <h2>TL;DR</h2>
+  <p>Runtime assurance for humanoids usually asks one question of the current state: <i>can the robot still stop
+  safely?</i> For a humanoid holding and swinging a tool, the answer also depends on <i>what the policy is about to do</i>.
+  We rebuild recorded scenes exactly, branch the simulator bit-exactly, and simulate continuing, stopping, slowing,
+  speeding up, or freezing the legs from the same state. We then learn a plan-conditioned safety critic that chooses the
+  least disruptive safe intervention, and a speed governor that sets how fast to execute each plan.</p>
+  <div class="stats">
+    <div class="stat"><span class="num">25.1%</span><span class="lbl">of tool-in-hand states where the verdict depends on the intervention chosen, mostly because of what the plan does next</span></div>
+    <div class="stat"><span class="num">0.66 &rarr; 0.78</span><span class="lbl">AUROC for "is continuing safe?", state-only vs. plan-aware, held-out operators</span></div>
+    <div class="stat"><span class="num">18.9% &rarr; 6.0%</span><span class="lbl">full stops, when freezing the legs is allowed, at a lower unsafe rate</span></div>
+    <div class="stat"><span class="num">7.9 ms</span><span class="lbl">per decision on CPU, against a 0.5 s chunk</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Method</h2>
+  <figure><img src="figures/fig_method.webp" alt="Method overview" loading="lazy">
+  <figcaption><b>(1) Counterfactual data engine.</b> From each human demonstration we rebuild the exact recorded scene,
+  replay it through the frozen whole-body controller, and at branch points restore a bit-exact snapshot and execute
+  the planned chunk as planned, without its walking command, at half speed, held, or at four further speeds. Hazards
+  within 2 s give the labels. <b>(2) Plan-conditioned safety critic</b> fit on held-out operators; the baseline reads
+  the state only. <b>(3) Runtime:</b> the critic reads the state and the chunk proposed by the frozen policy and either
+  picks the least disruptive safe intervention or sets the execution speed.</figcaption></figure>
+  <ul class="facts">
+    <li><b>Robot and stack:</b> Unitree G1 (43 DoF with Dex3 hands) in MuJoCo, GR00T decoupled whole-body control, HumanoidToolBench tasks (BallMove, BallRetrieve, IceBreak).</li>
+    <li><b>Data:</b> 9,259 tool-in-hand branch points from 160 demonstrations of 8 operators, every intervention simulated from the identical state.</li>
+    <li><b>Hazards:</b> a non-hand link or a hand pressing on the environment with more than 100 N, pelvis tilt above 15&deg; or height below 0.55 m, or the tool dropped.</li>
+  </ul>
+</section>
+
+<section id="examples">
+  <h2>More examples</h2>
+  <p class="lead">Each row starts from one recorded state. The four clips share the same lead-in and then diverge.
+  Labels show the simulated outcome of that future.</p>
+  <div id="examples-list"></div>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <figure><img src="figures/fig_results.webp" alt="Held-out AUROC and unsafe outcomes" loading="lazy">
+  <figcaption><b>Reading the plan helps on held-out operators.</b> (a) AUROC per intervention, fold means and the four
+  folds. (b) Unsafe futures as the decision threshold varies; lower is better.</figcaption></figure>
+  <div class="two">
+    <figure><img src="figures/fig_insight.webp" alt="Where the plan matters" loading="lazy">
+    <figcaption><b>Where it matters.</b> The gain comes from plans that start walking: the dominant hazard is the
+    robot's own hips and pelvis striking furniture while the arms work.</figcaption></figure>
+    <figure><img src="figures/fig_closed_loop.webp" alt="Closed loop" loading="lazy">
+    <figcaption><b>Closed loop.</b> Hazard time against the share of the demonstration executed, with the monitor in
+    the loop at every chunk boundary.</figcaption></figure>
+  </div>
+  <figure class="narrow"><img src="figures/fig_governor.webp" alt="Learned speed governor" loading="lazy">
+  <figcaption><b>Learned speed governor.</b> Viewing the monitor as a safety critic over speed factors gives a governor
+  that runs safe plans faster and slows or stops the risky ones. (a) One decision per state. (b) In closed loop.</figcaption></figure>
+  <p class="note">We report negative results too: in closed loop the plan-aware and state-only critics are on par
+  for the governor, and a governor that may slow down but never stop does not replace stopping.</p>
+</section>
+
+<section>
+  <h2>In progress</h2>
+  <ul class="soon-list">
+    <li><b>Same state, different plans.</b> Controlled test: identical states with edited walking plans, to measure how well the critic ranks plans. <span class="tag">coming soon</span></li>
+    <li><b>Scene-aware look-ahead.</b> Adding clearance to nearby obstacles along the planned path. <span class="tag">coming soon</span></li>
+    <li><b>Per-operator guarantees.</b> Conformal risk bounds for each held-out operator. <span class="tag">coming soon</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>BibTeX</h2>
+  <pre class="bib">Coming soon.</pre>
+</section>
+
+</main>
+
+<footer>
+  <p>All results in simulation (MuJoCo). Paper, code and BibTeX coming soon.</p>
+</footer>
+
+<script src="examples.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
