@@ -144,6 +144,12 @@
     itself visits at every speed and retrain both critics (one round of DAgger-style aggregation). With the speed capped
     at the demonstrated one and a protocol fixed before the run, the retrained plan-aware governor then causes 0.92
     fewer hazard events per episode (95% CI 0.21&ndash;1.79) and 0.16 s less hazard time (not yet significant).</li>
+    <li><b>With a policy that re-plans.</b> Replayed demonstrations keep walking into furniture however much the governor
+    slows them. So we hand control to a learned policy (ACT) once the tool is held and let it re-plan every chunk from
+    wherever the robot actually is. On 134 episodes the plan-aware governor's hazard time is again on par with the
+    state-only one (&minus;0.08&nbsp;s, not significant), but at the same setting it carries out 10&ndash;19 points more
+    of the policy's plan (every 95% CI above zero) and ends far fewer runs in a stop (16% vs. 36%): it is less
+    disruptive at no measurable cost in safety.</li>
   </ul>
 </section>
 
