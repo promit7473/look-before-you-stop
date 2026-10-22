@@ -15,7 +15,7 @@
       const l = document.createElement("div");
       l.className = `qlabel q${i}`;
       l.innerHTML = `<span class="opt">${name}</span>` +
-        `<span class="chip ${o.bad ? "bad" : "good"}">${o.bad ? "✗ " : "✓ "}${o.text}</span>`;
+        `<span class="chip ${o.bad ? "bad" : o.late ? "late" : "good"}">${o.bad ? "✗ " : o.late ? "◔ " : "✓ "}${o.text}</span>`;
       box.appendChild(l);
     });
     return box;

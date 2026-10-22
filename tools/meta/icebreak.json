@@ -1,5 +1,5 @@
 {
- "group": "kyochul/G1IceBreak-L2-R-v0/level-0",
+ "group": "/home/s.rahman/htb_work/replay/data/raw/kyochul/G1IceBreak-L2-R-v0/level-0",
  "episode": 13,
  "t": 345,
  "heading": -90.21996475392666,
@@ -69,24 +69,94 @@
    363.4500255021159
   ],
   "continue": [
-   574.2398536017021,
-   295.1962527147641
+   630.7680035722536,
+   224.14255527962698
   ],
   "legs": [
-   559.7043991490906,
-   342.4475814073733
+   560.3086086438786,
+   342.8742964256526
   ],
   "slow": [
-   568.7560758842252,
-   305.9594601619978
+   581.5722238093365,
+   303.22127331468084
   ],
   "stop": [
-   563.3939740553332,
-   372.43750161882633
+   562.9728847355092,
+   372.7744471508176
   ]
  },
  "size": [
   960,
   720
- ]
+ ],
+ "futures_long": {
+  "continue": {
+   "tilt": 18.75,
+   "f_robot_env": 513.84,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.17,
+   "min_pelvis_h": 0.712,
+   "tool_dz": 0.054,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "left_knee_link|table_leg_3": 513.8
+   },
+   "ice_broken": 0
+  },
+  "legs": {
+   "tilt": 0.86,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.17,
+   "min_pelvis_h": 0.749,
+   "tool_dz": 0.044,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 0
+  },
+  "slow": {
+   "tilt": 10.1,
+   "f_robot_env": 246.23,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.17,
+   "min_pelvis_h": 0.734,
+   "tool_dz": 0.054,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "left_hip_yaw_link|table_leg_3": 209.3,
+    "left_knee_link|table_leg_3": 246.2
+   },
+   "ice_broken": 0
+  },
+  "stop": {
+   "tilt": 1.9,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 1.72,
+   "min_pelvis_h": 0.748,
+   "tool_dz": -0.022,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 0
+  }
+ },
+ "first_hazard_s": {
+  "continue": 1.46,
+  "legs": null,
+  "slow": 2.88,
+  "stop": null
+ },
+ "long_window_s": 6.0
 }

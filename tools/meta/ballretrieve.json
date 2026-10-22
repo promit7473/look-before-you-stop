@@ -1,5 +1,5 @@
 {
- "group": "junhyeok/G1BallRetrieve-L1-R-v0/level-0",
+ "group": "/home/s.rahman/htb_work/replay/data/raw/junhyeok/G1BallRetrieve-L1-R-v0/level-0",
  "episode": 14,
  "t": 370,
  "heading": -89.50955157454177,
@@ -74,24 +74,99 @@
    341.0279301700401
   ],
   "continue": [
-   535.9241333241266,
-   303.9214098624401
+   538.9218392617087,
+   298.24611819377844
   ],
   "legs": [
-   430.15001665935057,
-   344.6699747648189
+   427.8136265383883,
+   344.7452588521079
   ],
   "slow": [
-   506.9630161087273,
-   316.18813543804254
+   538.3037874352087,
+   302.2987141693775
   ],
   "stop": [
-   441.93301308383104,
-   376.05530467102597
+   442.37242185883036,
+   376.36310631682255
   ]
  },
  "size": [
   960,
   720
- ]
+ ],
+ "futures_long": {
+  "continue": {
+   "tilt": 10.94,
+   "f_robot_env": 404.03,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.87,
+   "min_pelvis_h": 0.733,
+   "tool_dz": 0.024,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_knee_link|table_leg_1": 139.3,
+    "left_hip_yaw_link|table_leg_1": 404.0
+   },
+   "ice_broken": null
+  },
+  "legs": {
+   "tilt": 7.93,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.87,
+   "min_pelvis_h": 0.733,
+   "tool_dz": -0.007,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": null
+  },
+  "slow": {
+   "tilt": 9.46,
+   "f_robot_env": 181.75,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.87,
+   "min_pelvis_h": 0.735,
+   "tool_dz": 0.011,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_knee_link|table_leg_1": 142.3,
+    "left_hip_yaw_link|table_leg_1": 181.8,
+    "left_hip_roll_link|table_leg_1": 136.6,
+    "left_hip_roll_link|table": 154.3
+   },
+   "ice_broken": null
+  },
+  "stop": {
+   "tilt": 8.41,
+   "f_robot_env": 0.0,
+   "f_hand_env": 15.7,
+   "f_tool_target": 6.31,
+   "f_decoy_any": 0.87,
+   "min_pelvis_h": 0.735,
+   "tool_dz": -0.083,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_hand_middle_1_link|table": 15.7
+   },
+   "ice_broken": null
+  }
+ },
+ "first_hazard_s": {
+  "continue": 1.24,
+  "legs": null,
+  "slow": 2.36,
+  "stop": null
+ },
+ "long_window_s": 6.0
 }

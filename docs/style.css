@@ -138,3 +138,4 @@ main .hint { text-align: center; }
 /* Closed-loop example: three runs side by side */
 video.wide { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; border-radius: 12px;
              aspect-ratio: 1692 / 520; background: #fff; }
+.chip.late { color: #9a5b00; background: #fdf3e1; white-space: normal; }

@@ -72,24 +72,100 @@
    343.6670413731676
   ],
   "continue": [
-   308.0367235259856,
-   336.44693671239384
+   315.4125444877516,
+   336.57443633401704
   ],
   "legs": [
-   415.83673587036515,
-   353.96771316023296
+   419.67407075802606,
+   351.6212466229808
   ],
   "slow": [
-   319.6486961437331,
-   341.65324966388874
+   311.5849899556407,
+   336.0513621945243
   ],
   "stop": [
-   413.05298406907167,
-   391.99343382886804
+   414.777839918997,
+   388.5997296094623
   ]
  },
  "size": [
   960,
   720
- ]
+ ],
+ "futures_long": {
+  "continue": {
+   "tilt": 13.75,
+   "f_robot_env": 278.93,
+   "f_hand_env": 15.26,
+   "f_tool_target": 61.0,
+   "f_decoy_any": 0.0,
+   "min_pelvis_h": 0.717,
+   "tool_dz": 0.002,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_hip_roll_link|table": 278.9,
+    "pelvis|table": 215.4,
+    "right_hand_middle_1_link|table": 13.3,
+    "right_hip_roll_link|table_apron_y_pos": 243.9,
+    "left_hand_thumb_2_link|ice_block_0": 15.3
+   },
+   "ice_broken": 1
+  },
+  "legs": {
+   "tilt": 8.05,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.0,
+   "min_pelvis_h": 0.731,
+   "tool_dz": -0.02,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 1
+  },
+  "slow": {
+   "tilt": 11.3,
+   "f_robot_env": 215.03,
+   "f_hand_env": 10.49,
+   "f_tool_target": 15.09,
+   "f_decoy_any": 0.0,
+   "min_pelvis_h": 0.72,
+   "tool_dz": 0.003,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "right_hip_roll_link|table": 215.0,
+    "right_hand_middle_1_link|table": 10.5,
+    "pelvis|table": 142.2,
+    "right_hip_roll_link|table_apron_y_pos": 32.7
+   },
+   "ice_broken": 1
+  },
+  "stop": {
+   "tilt": 8.05,
+   "f_robot_env": 0.0,
+   "f_hand_env": 0.0,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.0,
+   "min_pelvis_h": 0.731,
+   "tool_dz": -0.115,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {},
+   "ice_broken": 1
+  }
+ },
+ "first_hazard_s": {
+  "continue": 1.3,
+  "legs": null,
+  "slow": 2.18,
+  "stop": null
+ },
+ "long_window_s": 6.0
 }

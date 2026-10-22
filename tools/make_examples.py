@@ -19,7 +19,7 @@ EXAMPLES = [  # dir, title, short source tag, one-line description
     ("stopworse", "When stopping is the unsafe choice", "IceBreak, stationary",
      "Here only continuing is safe: stopping, slowing or freezing the legs all end with the hip against the table. A rule that always stops when in doubt would cause the hazard."),
     ("speed", "Speed alone changes the outcome", "IceBreak, hammer",
-     "The same plan from the same state at four speeds: as planned it is safe, but run 1.5\u00d7 faster it drives the robot into the table."),
+     "The same plan from the same state at four speeds: within 2 s only the 1.5\u00d7 run hits the table; kept going, the 1\u00d7 and 0.5\u00d7 runs reach it later, and only stopping stays clear."),
 ]
 OPTS = {"speed": [["stop", "Stop"], ["slow", "0.5\u00d7 speed"], ["continue", "1\u00d7, as planned"], ["fast", "1.5\u00d7 speed"]]}
 PART = {"pelvis": "pelvis", "hip": "hip", "knee": "knee", "torso": "torso", "waist": "torso", "hand": "hand",
@@ -49,8 +49,16 @@ for d, title, src, what in EXAMPLES:
     if not p.exists():
         continue
     m = json.loads(p.read_text())
-    out.append(dict(dir=d, title=title, src=src, what=what,
-                    outcomes={k: outcome(v) for k, v in m["futures"].items()}))
+    oc = {k: outcome(v) for k, v in m["futures"].items()}
+    # Videos run longer than the paper's 2 s label window: a future safe within 2 s that
+    # becomes unsafe later is marked as such.
+    for k, v in m.get("futures_long", {}).items():
+        late = outcome(v)
+        if not oc[k]["bad"] and late["bad"]:
+            when = m.get("first_hazard_s", {}).get(k)
+            oc[k] = {"bad": False, "late": True,
+                     "text": f"safe for 2 s, then {late['text'].split(',')[0]}" + (f" at +{when:.1f} s" if when else "")}
+    out.append(dict(dir=d, title=title, src=src, what=what, outcomes=oc))
     if d in OPTS:
         out[-1]["opts"] = OPTS[d]
     print(d, {k: v["text"] for k, v in out[-1]["outcomes"].items()})
