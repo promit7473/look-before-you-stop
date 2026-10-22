@@ -20,7 +20,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 main, .hero, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-.hero { text-align: center; padding-top: 64px; padding-bottom: 8px; }
+.hero { text-align: center; padding-top: 28px; padding-bottom: 8px; }
 .hero h1 { text-wrap: balance; font-size: clamp(2.1rem, 8.6vw, 4.6rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; line-height: 1.02; }
 .subtitle { font-size: clamp(1.05rem, 2.4vw, 1.4rem); color: var(--mute); margin: 10px 0 18px; font-weight: 500; }
 .authors { font-size: 1.15rem; margin: 0 0 6px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; }
