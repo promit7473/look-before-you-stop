@@ -98,11 +98,12 @@
   </div>
   <figure><img src="figures/fig_governor.webp" alt="Learned speed governor" loading="lazy">
   <figcaption><b>Learned speed governor.</b> Viewing the monitor as a safety critic over speed factors gives a governor
-  that runs safe plans faster and slows or stops the risky ones. (a) One decision per state. (b) In closed loop.
-  (c) After retraining the critics on the states the governor itself visits.</figcaption></figure>
-  <p class="note">We report negative results too: in closed loop the plan-aware and state-only critics start on par
-  for the governor, and retraining on its own states opens a gap that is not yet significant; a governor that may
-  slow down but never stop does not replace stopping.</p>
+  that runs safe plans faster and slows or stops the risky ones. (a) One decision per state. (b) In closed loop,
+  never faster than the demonstration. (c) After retraining the critics on the states the governor itself visits.</figcaption></figure>
+  <p class="note">We report ties too. In closed loop the plan-aware governor has less hazard time than the state-only
+  one in every comparison, but not significantly (e.g. &minus;0.16&nbsp;s per episode, 95% CI [&minus;0.43, +0.10], after
+  retraining). After retraining it causes significantly fewer hazard events (&minus;0.92 per episode, CI
+  [&minus;1.79, &minus;0.21]). A governor that may slow down but never stop does not replace stopping.</p>
 </section>
 
 <section>
@@ -116,14 +117,20 @@
     barely helps a state-only monitor (AUROC 0.65 &rarr; 0.68). Adding how far the planned walk moves the body towards
     them does (0.83), and with the full plan the critic reaches 0.85: what predicts a hazard is where the plan takes
     the body relative to its surroundings.</li>
+    <li><b>Putting it together.</b> A monitor that reads the plan and the scene and may freeze the legs leaves 19.6% of
+    futures unsafe at the oracle's intervention rate, against 23.5% for the plan-aware stop/slow monitor: 3.9 points
+    fewer (95% CI 2.7&ndash;5.2), closing a third of the gap to the oracle, with 9.8% instead of 18.9% full stops.</li>
+    <li><b>What it still misses.</b> In 12.2% of states no option is safe. The avoidable failures that remain are
+    mostly missed alarms, 82% of them occur while the plan walks, and they are mainly body contacts with furniture
+    or a dropped tool: the remaining error lies where the plan carries the body through clutter.</li>
     <li><b>Per-operator calibration.</b> Calibrating the alarm threshold on each operator's own first demonstrations
     lowers the worst operator's missed-hazard rate from 38.7% to 30.2% at a 10% target; operators still drift between
     early and late demonstrations.</li>
     <li><b>Learning from its own interventions.</b> In closed loop the speed governor drives the robot off the
     demonstrated states, and the plan-aware and state-only critics end up on par. We branch 1,288 states the governor
-    itself visits at every speed and retrain both critics (one round of DAgger-style aggregation). At 80% of the
-    demonstration executed, the plan-aware governor then has 0.81 s of hazard time per episode against 0.92 s for the
-    state-only one: a gap in its favour, though its 95% interval still just includes zero.</li>
+    itself visits at every speed and retrain both critics (one round of DAgger-style aggregation). With the speed capped
+    at the demonstrated one and a protocol fixed before the run, the retrained plan-aware governor then causes 0.92
+    fewer hazard events per episode (95% CI 0.21&ndash;1.79) and 0.16 s less hazard time (not yet significant).</li>
   </ul>
 </section>
 
