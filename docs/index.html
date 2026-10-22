@@ -82,20 +82,50 @@
   <div id="examples-list"></div>
 </section>
 
-<section>
-  <h2>Results</h2>
+<section id="results">
+  <h2>Does reading the plan help?</h2>
   <figure><img src="figures/fig_results.webp" alt="Held-out AUROC and unsafe outcomes" loading="lazy">
   <figcaption><b>Reading the plan helps on held-out operators.</b> (a) AUROC per intervention, fold means and the four
   folds. (b) Unsafe futures as the decision threshold varies; lower is better. Freezing the legs lowers it further;
   the oracle knows every outcome and bounds what any monitor can reach.</figcaption></figure>
-  <div class="two">
-    <figure><img src="figures/fig_insight.webp" alt="Where the plan matters" loading="lazy">
+  <figure class="narrow"><img src="figures/fig_insight.webp" alt="Where the plan matters" loading="lazy">
     <figcaption><b>Where it matters.</b> The gain comes from plans that start walking: the dominant hazard is the
     robot's own hips and pelvis striking furniture while the arms work.</figcaption></figure>
-    <figure><img src="figures/fig_closed_loop.webp" alt="Closed loop" loading="lazy">
+  <ul class="soon-list">
+    <li><b>Same state, different plans.</b> From the identical state we keep the arm plan and only edit the walking
+    command. In 40.2% of 9,259 states the outcome depends on which plan runs. A state-only monitor cannot tell these
+    plans apart; the plan-aware critic, trained only on demonstrated plans of other operators, ranks the unsafe plan
+    as riskier in 89.8% of 17,385 such pairs, and the plan it rates safest is safe in 93.5% of states (random plan: 67.9%).</li>
+    <li><b>Scene-aware look-ahead.</b> Adding the distance from the hips, knees, pelvis and torso to nearby obstacles
+    barely helps a state-only monitor (AUROC 0.65 &rarr; 0.68). Adding how far the planned walk moves the body towards
+    them does (0.83), and with the full plan the critic reaches 0.85: what predicts a hazard is where the plan takes
+    the body relative to its surroundings.</li>
+    <li><b>Putting it together.</b> A monitor that reads the plan and the scene and may freeze the legs leaves 19.6% of
+    futures unsafe at the oracle's intervention rate, against 23.5% for the plan-aware stop/slow monitor: 3.9 points
+    fewer (95% CI 2.7&ndash;5.2), closing a third of the gap to the oracle, with 9.8% instead of 18.9% full stops.</li>
+    <li><b>What it still misses.</b> In 12.2% of states no option is safe. The avoidable failures that remain are
+    mostly missed alarms, 82% of them occur while the plan walks, and they are mainly body contacts with furniture
+    or a dropped tool: the remaining error lies where the plan carries the body through clutter.</li>
+    <li><b>Per-operator calibration.</b> Calibrating the alarm threshold on each operator's own first demonstrations
+    lowers the worst operator's missed-hazard rate from 38.7% to 30.2% at a 10% target; operators still drift between
+    early and late demonstrations.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Monitor in the loop</h2>
+  <figure class="narrow"><img src="figures/fig_closed_loop.webp" alt="Closed loop" loading="lazy">
     <figcaption><b>Closed loop.</b> Hazard time against the share of the demonstration executed, with the monitor in
     the loop at every chunk boundary.</figcaption></figure>
-  </div>
+  <p>With the monitor deciding at every chunk boundary (continue, slow down, or stop), hazard time drops from 1.49&nbsp;s
+  to 0.73&ndash;1.11&nbsp;s per episode while 72&ndash;84% of the demonstration is still executed. At matched progress
+  the look-ahead monitor beats the speed heuristic and, except at the highest threshold, the state-only monitor.
+  Monitors trained only on human demonstrations also read the plans of a learned policy (ACT): the AUROC for
+  continuing rises from 0.76 to 0.82.</p>
+</section>
+
+<section>
+  <h2>Learned speed governor</h2>
   <div class="example">
     <div class="meta"><h3>Speed alone changes the outcome</h3><span class="src">IceBreak, hammer</span></div>
     <div id="speed-grid"></div>
@@ -117,33 +147,15 @@
   one in every comparison, but not significantly (e.g. &minus;0.16&nbsp;s per episode, 95% CI [&minus;0.43, +0.10], after
   retraining). After retraining it causes significantly fewer hazard events (&minus;0.92 per episode, CI
   [&minus;1.79, &minus;0.21]). A governor that may slow down but never stop does not replace stopping.</p>
-</section>
-
-<section>
-  <h2>Controlled tests</h2>
   <ul class="soon-list">
-    <li><b>Same state, different plans.</b> From the identical state we keep the arm plan and only edit the walking
-    command. In 40.2% of 9,259 states the outcome depends on which plan runs. A state-only monitor cannot tell these
-    plans apart; the plan-aware critic, trained only on demonstrated plans of other operators, ranks the unsafe plan
-    as riskier in 89.8% of 17,385 such pairs, and the plan it rates safest is safe in 93.5% of states (random plan: 67.9%).</li>
-    <li><b>Scene-aware look-ahead.</b> Adding the distance from the hips, knees, pelvis and torso to nearby obstacles
-    barely helps a state-only monitor (AUROC 0.65 &rarr; 0.68). Adding how far the planned walk moves the body towards
-    them does (0.83), and with the full plan the critic reaches 0.85: what predicts a hazard is where the plan takes
-    the body relative to its surroundings.</li>
-    <li><b>Putting it together.</b> A monitor that reads the plan and the scene and may freeze the legs leaves 19.6% of
-    futures unsafe at the oracle's intervention rate, against 23.5% for the plan-aware stop/slow monitor: 3.9 points
-    fewer (95% CI 2.7&ndash;5.2), closing a third of the gap to the oracle, with 9.8% instead of 18.9% full stops.</li>
-    <li><b>What it still misses.</b> In 12.2% of states no option is safe. The avoidable failures that remain are
-    mostly missed alarms, 82% of them occur while the plan walks, and they are mainly body contacts with furniture
-    or a dropped tool: the remaining error lies where the plan carries the body through clutter.</li>
-    <li><b>Per-operator calibration.</b> Calibrating the alarm threshold on each operator's own first demonstrations
-    lowers the worst operator's missed-hazard rate from 38.7% to 30.2% at a 10% target; operators still drift between
-    early and late demonstrations.</li>
-    <li><b>Learning from its own interventions.</b> In closed loop the speed governor drives the robot off the
-    demonstrated states, and the plan-aware and state-only critics end up on par. We branch 1,288 states the governor
+    <li><b>Learning from its own interventions.</b> We branch 1,288 states the governor
     itself visits at every speed and retrain both critics (one round of DAgger-style aggregation). With the speed capped
     at the demonstrated one and a protocol fixed before the run, the retrained plan-aware governor then causes 0.92
     fewer hazard events per episode (95% CI 0.21&ndash;1.79) and 0.16 s less hazard time (not yet significant).</li>
+    <li><b>Why the closed-loop gain is small.</b> On the states the governor itself visits, where every speed is
+    simulated, the plan-aware critic still picks 4.5 points fewer unsafe speeds (95% CI 3.1&ndash;6.3). The limit is the
+    replayed plan: a plan that walks into furniture still does so after slowing, so a safer speed only delays the hazard
+    unless the governor stops.</li>
     <li><b>With a policy that re-plans.</b> Replayed demonstrations keep walking into furniture however much the governor
     slows them. So we hand control to a learned policy (ACT) once the tool is held and let it re-plan every chunk from
     wherever the robot actually is. On 134 episodes the plan-aware governor's hazard time is again on par with the
