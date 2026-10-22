@@ -108,7 +108,9 @@
     the body relative to its surroundings.</li>
     <li><b>Putting it together.</b> A monitor that reads the plan and the scene and may freeze the legs leaves 19.6% of
     futures unsafe at the oracle's intervention rate, against 23.5% for the plan-aware stop/slow monitor: 3.9 points
-    fewer (95% CI 2.7&ndash;5.2), closing a third of the gap to the oracle, with 9.8% instead of 18.9% full stops.</li>
+    fewer (95% CI 2.7&ndash;5.2), closing a third of the gap to the oracle, with 9.8% instead of 18.9% full stops.
+    Given the same freeze-legs option, a state-only monitor reaches only 25.9% (plan-aware: 20.6%): the gain from
+    reading the plan remains.</li>
     <li><b>What it still misses.</b> In 12.2% of states no option is safe. The avoidable failures that remain are
     mostly missed alarms, 82% of them occur while the plan walks, and they are mainly body contacts with furniture
     or a dropped tool: the remaining error lies where the plan carries the body through clutter.</li>
@@ -168,6 +170,11 @@
     state-only one (&minus;0.08&nbsp;s, not significant), but at the same setting it carries out 10&ndash;19 points more
     of the policy's plan (every 95% CI above zero) and ends far fewer runs in a stop (16% vs. 36%): it is less
     disruptive at no measurable cost in safety.</li>
+    <li><b>Re-planning from hazardous states.</b> Most of those episodes are calm, so we ran a second test, with its
+    analysis fixed before it ran: ACT takes over at the first state of each demonstration where continuing the
+    demonstrated plan was unsafe (145 episodes). There the plan-aware governor has significantly less hazard time
+    than the state-only one at the same progress (&minus;0.11&nbsp;s per episode, 95% CI [&minus;0.20, &minus;0.04])
+    and carries out 4&ndash;10 points more of the plan.</li>
   </ul>
 </section>
 
