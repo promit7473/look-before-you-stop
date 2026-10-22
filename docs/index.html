@@ -14,7 +14,7 @@
 
 <header class="hero">
   <h1>Look Before You Stop</h1>
-  <p class="subtitle">Action-Conditioned Safe-Stoppability for Humanoid Tool Use</p>
+  <p class="subtitle">Action&#8209;Conditioned Safe&#8209;Stoppability for Humanoid Tool Use</p>
   <p class="authors">
     <span><a href="https://promit7473.github.io/">Meraj Hossain Promit</a><sup>1</sup></span>
     <span><a href="https://hiratrahi.com/">Hirat Rahman Rahi</a><sup>2</sup></span>
@@ -52,10 +52,10 @@
   speeding up, or freezing the legs from the same state. We then learn a plan-conditioned safety critic that chooses the
   least disruptive safe intervention, and a speed governor that sets how fast to execute each plan.</p>
   <div class="stats">
-    <div class="stat"><span class="num">25.1%</span><span class="lbl">of tool-in-hand states where the verdict depends on the intervention chosen, mostly because of what the plan does next</span></div>
-    <div class="stat"><span class="num">0.66 &rarr; 0.78</span><span class="lbl">AUROC for "is continuing safe?", state-only vs. plan-aware, held-out operators</span></div>
-    <div class="stat"><span class="num">18.9% &rarr; 6.0%</span><span class="lbl">full stops, when freezing the legs is allowed, at a lower unsafe rate</span></div>
-    <div class="stat"><span class="num">7.9 ms</span><span class="lbl">per decision on CPU, against a 0.5 s chunk</span></div>
+    <div class="stat"><span class="num">25.1%</span><span class="lbl">of states where the safe action depends on the plan</span></div>
+    <div class="stat"><span class="num">0.66 &rarr; 0.78</span><span class="lbl">AUROC for &ldquo;is continuing safe?&rdquo;, state-only &rarr; plan-aware</span></div>
+    <div class="stat"><span class="num">18.9% &rarr; 6.0%</span><span class="lbl">full stops once freezing the legs is allowed, at lower risk</span></div>
+    <div class="stat"><span class="num">7.9 ms</span><span class="lbl">per decision on one CPU core, vs. a 0.5 s chunk</span></div>
   </div>
 </section>
 
