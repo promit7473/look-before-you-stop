@@ -124,3 +124,7 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; padding-bottom: 4
   .qlabel .opt { font-size: 0.6rem; }
   .qlabel .chip { font-size: 0.6rem; padding: 0 5px; }
 }
+
+/* Body text justified, as in the paper; hyphenation keeps word gaps even on phones. */
+main p, main li, figcaption { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+main .hint { text-align: center; }
