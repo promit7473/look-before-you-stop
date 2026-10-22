@@ -8,7 +8,7 @@
     const box = document.createElement("div");
     box.className = "quad";
     box.innerHTML =
-      `<video autoplay loop muted playsinline preload="auto" poster="videos/${ex.dir}.jpg" src="videos/${ex.dir}.mp4"></video>`;
+      `<video autoplay loop muted playsinline preload="auto" poster="videos/${ex.dir}.jpg?v=202610230151" src="videos/${ex.dir}.mp4?v=202610230151"></video>`;
     (ex.opts || OPTS).forEach(([key, name], i) => {
       const o = ex.outcomes[key];
       if (!o) return;
