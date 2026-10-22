@@ -37,15 +37,12 @@
 
 <section class="teaser">
   <div id="teaser-grid"></div>
-  <p class="hint">All four futures start from the identical simulator state: 1 s shared lead-in, then 6 s of each future
-  (the planned chunk, then its last command held). Labels give the outcome within the paper's 2 s window, in amber
-  when a hazard follows later. A red bar names the hazard, its peak force and when it starts; the red frame marks the
-  moments it lasts.</p>
+  <p class="hint">All four futures start from the identical simulator state: 1 s shared lead-in, then the 2 s window
+  the paper labels. A red bar names the hazard and its peak force; the red frame marks the moments it lasts.</p>
   <p class="caption"><b>Same state, different futures.</b> A Unitree G1 holds a hammer at a table while the
   policy's next action chunk starts walking forward. Continuing drives the hip into the table (279 N).
-  Freezing only the legs keeps the arms working and is safe, as is stopping. Slowing brings the hip to the table
-  edge without contact within the 2 s window, but only delays it: the hip hits the table at +2.2 s (215 N), while
-  freezing the legs and stopping stay safe for all 6 s. A monitor that only reads the
+  Freezing only the legs keeps the arms working and is safe; slowing stops just short of the table edge within the
+  window; stopping is safe but stalls the task. A monitor that only reads the
   current state cannot tell these apart; a monitor that also reads the planned chunk can.</p>
 </section>
 
@@ -83,8 +80,7 @@
 <section id="examples">
   <h2>More examples</h2>
   <p class="lead">Each example starts from one recorded state. The four futures share the same lead-in and then diverge;
-  labels show the simulated outcome within 2 s, the window the paper uses (the planned chunk, then its last command
-  held). The videos run for 6 s; amber labels mark futures that are safe within 2 s but hit something later.</p>
+  labels show the simulated outcome within the paper's 2 s window.</p>
   <div id="examples-list"></div>
 </section>
 

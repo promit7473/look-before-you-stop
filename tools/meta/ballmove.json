@@ -69,96 +69,24 @@
    365.49857716761835
   ],
   "continue": [
-   724.8426568878118,
-   348.4988807855843
+   738.1759121437519,
+   353.7198543922385
   ],
   "legs": [
-   555.8622650840173,
-   362.5705854484701
+   552.682003767878,
+   360.93470082152334
   ],
   "slow": [
-   741.5053278584304,
-   348.28735454954847
+   679.3991466015531,
+   350.0070509590072
   ],
   "stop": [
-   533.109430070631,
-   397.78575631308024
+   533.109505096905,
+   397.7820309792049
   ]
  },
  "size": [
   960,
   720
- ],
- "futures_long": {
-  "continue": {
-   "tilt": 12.3,
-   "f_robot_env": 1310.23,
-   "f_hand_env": 0.0,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.0,
-   "min_pelvis_h": 0.723,
-   "tool_dz": -0.013,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "right_hip_yaw_link|table_leg_3": 1310.2,
-    "pelvis|table": 140.7,
-    "right_knee_link|table_leg_3": 226.5
-   },
-   "ice_broken": null
-  },
-  "legs": {
-   "tilt": 11.09,
-   "f_robot_env": 0.0,
-   "f_hand_env": 0.0,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.0,
-   "min_pelvis_h": 0.729,
-   "tool_dz": -0.018,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {},
-   "ice_broken": null
-  },
-  "slow": {
-   "tilt": 11.2,
-   "f_robot_env": 180.51,
-   "f_hand_env": 0.0,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.0,
-   "min_pelvis_h": 0.729,
-   "tool_dz": -0.001,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "right_hip_yaw_link|table_leg_3": 100.7,
-    "pelvis|table": 180.5
-   },
-   "ice_broken": null
-  },
-  "stop": {
-   "tilt": 11.19,
-   "f_robot_env": 0.0,
-   "f_hand_env": 0.0,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.0,
-   "min_pelvis_h": 0.728,
-   "tool_dz": -0.092,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {},
-   "ice_broken": null
-  }
- },
- "first_hazard_s": {
-  "continue": 1.58,
-  "legs": null,
-  "slow": 3.0,
-  "stop": null
- },
- "long_window_s": 6.0
+ ]
 }

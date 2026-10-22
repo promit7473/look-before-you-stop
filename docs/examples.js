@@ -16,8 +16,7 @@ window.EXAMPLES = [
    },
    "slow": {
     "bad": false,
-    "late": true,
-    "text": "safe for 2 s, then hip hits table at +2.2 s"
+    "text": "safe"
    },
    "stop": {
     "bad": false,
@@ -41,8 +40,7 @@ window.EXAMPLES = [
    },
    "slow": {
     "bad": false,
-    "late": true,
-    "text": "safe for 2 s, then pelvis hits table at +3.0 s"
+    "text": "safe"
    },
    "stop": {
     "bad": false,
@@ -66,8 +64,7 @@ window.EXAMPLES = [
    },
    "slow": {
     "bad": false,
-    "late": true,
-    "text": "safe for 2 s, then hip hits table at +2.4 s"
+    "text": "safe"
    },
    "stop": {
     "bad": false,
@@ -91,8 +88,7 @@ window.EXAMPLES = [
    },
    "slow": {
     "bad": false,
-    "late": true,
-    "text": "safe for 2 s, then knee hits table at +2.9 s"
+    "text": "safe"
    },
    "stop": {
     "bad": false,
@@ -128,7 +124,7 @@ window.EXAMPLES = [
   "dir": "speed",
   "title": "Speed alone changes the outcome",
   "src": "IceBreak, hammer",
-  "what": "The same plan from the same state at four speeds: within 2 s only the 1.5\u00d7 run hits the table; kept going, the 1\u00d7 and 0.5\u00d7 runs reach it later, and only stopping stays clear.",
+  "what": "The same plan from the same state at four speeds: as planned it is safe, but run 1.5\u00d7 faster it drives the robot into the table.",
   "outcomes": {
    "stop": {
     "bad": false,
@@ -136,13 +132,11 @@ window.EXAMPLES = [
    },
    "slow": {
     "bad": false,
-    "late": true,
-    "text": "safe for 2 s, then knee hits table at +5.4 s"
+    "text": "safe"
    },
    "continue": {
     "bad": false,
-    "late": true,
-    "text": "safe for 2 s, then knee hits table at +2.8 s"
+    "text": "safe"
    },
    "fast": {
     "bad": true,

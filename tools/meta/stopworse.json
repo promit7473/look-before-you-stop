@@ -74,97 +74,24 @@
    321.2201718446353
   ],
   "continue": [
-   493.712708597669,
-   294.9706436778895
+   500.9604735160817,
+   297.8710516096632
   ],
   "legs": [
-   569.0696469616628,
-   310.70901711821097
+   568.2066282634999,
+   308.1398357183093
   ],
   "slow": [
-   567.8018052836311,
-   313.264229864053
+   567.4758142125199,
+   311.7602675448146
   ],
   "stop": [
-   573.3723797515136,
-   370.03345651136635
+   572.3908582846469,
+   369.1229071630215
   ]
  },
  "size": [
   960,
   720
- ],
- "futures_long": {
-  "continue": {
-   "tilt": 9.78,
-   "f_robot_env": 0.0,
-   "f_hand_env": 0.0,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.13,
-   "min_pelvis_h": 0.724,
-   "tool_dz": 0.015,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {},
-   "ice_broken": 0
-  },
-  "legs": {
-   "tilt": 9.82,
-   "f_robot_env": 217.92,
-   "f_hand_env": 0.0,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.13,
-   "min_pelvis_h": 0.724,
-   "tool_dz": 0.011,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "left_hip_roll_link|table_apron_y_pos": 217.9
-   },
-   "ice_broken": 0
-  },
-  "slow": {
-   "tilt": 9.81,
-   "f_robot_env": 287.68,
-   "f_hand_env": 0.0,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.13,
-   "min_pelvis_h": 0.72,
-   "tool_dz": 0.004,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "left_hip_roll_link|table": 287.7,
-    "left_hip_roll_link|table_apron_y_pos": 36.8
-   },
-   "ice_broken": 0
-  },
-  "stop": {
-   "tilt": 11.82,
-   "f_robot_env": 662.61,
-   "f_hand_env": 0.0,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.13,
-   "min_pelvis_h": 0.724,
-   "tool_dz": -0.113,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "left_hip_roll_link|table": 662.6,
-    "left_hip_roll_link|table_apron_y_pos": 440.5
-   },
-   "ice_broken": 0
-  }
- },
- "first_hazard_s": {
-  "continue": null,
-  "legs": 0.34,
-  "slow": 0.4,
-  "stop": 0.18
- },
- "long_window_s": 6.0
+ ]
 }

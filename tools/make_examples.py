@@ -19,7 +19,7 @@ EXAMPLES = [  # dir, title, short source tag, one-line description
     ("stopworse", "When stopping is the unsafe choice", "IceBreak, stationary",
      "Here only continuing is safe: stopping, slowing or freezing the legs all end with the hip against the table. A rule that always stops when in doubt would cause the hazard."),
     ("speed", "Speed alone changes the outcome", "IceBreak, hammer",
-     "The same plan from the same state at four speeds: within 2 s only the 1.5\u00d7 run hits the table; kept going, the 1\u00d7 and 0.5\u00d7 runs reach it later, and only stopping stays clear."),
+     "The same plan from the same state at four speeds: as planned it is safe, but run 1.5\u00d7 faster it drives the robot into the table."),
 ]
 OPTS = {"speed": [["stop", "Stop"], ["slow", "0.5\u00d7 speed"], ["continue", "1\u00d7, as planned"], ["fast", "1.5\u00d7 speed"]]}
 PART = {"pelvis": "pelvis", "hip": "hip", "knee": "knee", "torso": "torso", "waist": "torso", "hand": "hand",

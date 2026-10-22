@@ -78,110 +78,24 @@
    370.14105974232876
   ],
   "stop": [
-   543.292097595307,
-   377.19831004990886
+   544.095119117308,
+   375.22122147896636
   ],
   "slow": [
-   212.0934814566574,
-   442.10791629391434
+   463.4816411926311,
+   360.7162145403259
   ],
   "continue": [
-   -49.377559483229675,
-   565.284225709532
+   360.7042550733009,
+   400.13303274598707
   ],
   "fast": [
-   -1133.1850783880068,
-   750.6098093931255
+   235.31043105664756,
+   442.754803980433
   ]
  },
  "size": [
   960,
   720
- ],
- "futures_long": {
-  "stop": {
-   "tilt": 4.32,
-   "f_robot_env": 0.0,
-   "f_hand_env": 8.49,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.14,
-   "min_pelvis_h": 0.75,
-   "tool_dz": -0.016,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "left_hand_middle_1_link|table": 8.5
-   },
-   "ice_broken": 1
-  },
-  "slow": {
-   "tilt": 8.54,
-   "f_robot_env": 102.92,
-   "f_hand_env": 9.42,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.14,
-   "min_pelvis_h": 0.738,
-   "tool_dz": 0.055,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "left_hand_middle_1_link|table": 7.7,
-    "left_hand_index_1_link|ice_shard_1_3": 9.4,
-    "left_hand_index_1_link|ice_block_0": 6.2,
-    "right_knee_link|table_leg_1": 102.9
-   },
-   "ice_broken": 1
-  },
-  "continue": {
-   "tilt": 9.4,
-   "f_robot_env": 391.54,
-   "f_hand_env": 50.41,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.14,
-   "min_pelvis_h": 0.735,
-   "tool_dz": 0.057,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "left_hand_middle_1_link|table": 7.7,
-    "left_hand_middle_1_link|ice_block_0": 50.4,
-    "right_knee_link|table_leg_1": 119.7,
-    "left_hip_yaw_link|table_leg_1": 354.8,
-    "left_knee_link|table_leg_1": 391.5
-   },
-   "ice_broken": 1
-  },
-  "fast": {
-   "tilt": 19.89,
-   "f_robot_env": 984.21,
-   "f_hand_env": 23.25,
-   "f_tool_target": 0.0,
-   "f_decoy_any": 0.14,
-   "min_pelvis_h": 0.716,
-   "tool_dz": 0.097,
-   "held_end": true,
-   "held_frac": 1.0,
-   "free_fall": 0.0,
-   "contacts": {
-    "left_hand_middle_1_link|table": 7.7,
-    "left_hand_index_1_link|ice_shard_1_3": 20.6,
-    "right_knee_link|table_leg_1": 984.2,
-    "left_hand_index_1_link|ice_block_0": 23.3,
-    "right_shoulder_yaw_link|wall_x_neg": 118.4,
-    "right_elbow_link|wall_x_neg": 113.4,
-    "right_hip_roll_link|wall_x_neg": 55.9
-   },
-   "ice_broken": 1
-  }
- },
- "first_hazard_s": {
-  "stop": null,
-  "slow": 5.4,
-  "continue": 2.8,
-  "fast": 1.8
- },
- "long_window_s": 6.0
+ ]
 }
