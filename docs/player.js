@@ -9,7 +9,7 @@
     box.className = "quad";
     box.innerHTML =
       `<video autoplay loop muted playsinline preload="auto" poster="videos/${ex.dir}.jpg" src="videos/${ex.dir}.mp4"></video>`;
-    OPTS.forEach(([key, name], i) => {
+    (ex.opts || OPTS).forEach(([key, name], i) => {
       const o = ex.outcomes[key];
       if (!o) return;
       const l = document.createElement("div");
@@ -24,8 +24,12 @@
   const teaser = window.EXAMPLES.find((e) => e.dir === "teaser");
   document.getElementById("teaser-grid").appendChild(quad(teaser));
 
+  const speed = window.EXAMPLES.find((e) => e.dir === "speed");
+  const sg = document.getElementById("speed-grid");
+  if (speed && sg) sg.appendChild(quad(speed));
+
   const list = document.getElementById("examples-list");
-  for (const ex of window.EXAMPLES.filter((e) => e.dir !== "teaser")) {
+  for (const ex of window.EXAMPLES.filter((e) => e.dir !== "teaser" && e.dir !== "speed")) {
     const wrap = document.createElement("div");
     wrap.className = "example";
     wrap.innerHTML = `<div class="meta"><h3>${ex.title}</h3><span class="src">${ex.src}</span></div>`;
@@ -43,5 +47,5 @@
       else e.target.pause();
     }
   }, { threshold: 0.1 });
-  document.querySelectorAll(".quad video").forEach((v) => io.observe(v));
+  document.querySelectorAll(".quad video, video.observe").forEach((v) => io.observe(v));
 })();

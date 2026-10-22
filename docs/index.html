@@ -96,10 +96,23 @@
     <figcaption><b>Closed loop.</b> Hazard time against the share of the demonstration executed, with the monitor in
     the loop at every chunk boundary.</figcaption></figure>
   </div>
+  <div class="example">
+    <div class="meta"><h3>Speed alone changes the outcome</h3><span class="src">IceBreak, hammer</span></div>
+    <div id="speed-grid"></div>
+    <p class="what">The same plan from the same state at four speeds: as planned it is safe, but run 1.5&times; faster
+    it drives the robot into the table. The governor learns which plans can be sped up and which must be slowed.</p>
+  </div>
   <figure><img src="figures/fig_governor.webp" alt="Learned speed governor" loading="lazy">
   <figcaption><b>Learned speed governor.</b> Viewing the monitor as a safety critic over speed factors gives a governor
   that runs safe plans faster and slows or stops the risky ones. (a) One decision per state. (b) In closed loop,
   never faster than the demonstration. (c) After retraining the critics on the states the governor itself visits.</figcaption></figure>
+  <div class="example">
+    <div class="meta"><h3>Governor in the loop: one example episode</h3><span class="src">BallRetrieve, never faster than the demonstration</span></div>
+    <video class="wide observe" autoplay loop muted playsinline preload="auto" poster="videos/closed_loop.jpg" src="videos/closed_loop.mp4"></video>
+    <p class="what">The same recorded episode three times. Without a monitor the hip presses into the table for 7.0&nbsp;s;
+    the state-only governor slows down but still makes contact (1.9&nbsp;s); the plan-aware governor slows and then stops
+    before contact. This is one illustrative episode, not a summary: across all episodes the difference is given below.</p>
+  </div>
   <p class="note">We report ties too. In closed loop the plan-aware governor has less hazard time than the state-only
   one in every comparison, but not significantly (e.g. &minus;0.16&nbsp;s per episode, 95% CI [&minus;0.43, +0.10], after
   retraining). After retraining it causes significantly fewer hazard events (&minus;0.92 per episode, CI

@@ -119,5 +119,47 @@ window.EXAMPLES = [
     "text": "hip hits table, 463 N"
    }
   }
+ },
+ {
+  "dir": "speed",
+  "title": "Speed alone changes the outcome",
+  "src": "IceBreak, hammer",
+  "what": "The same plan from the same state at four speeds: as planned it is safe, but run 1.5\u00d7 faster it drives the robot into the table.",
+  "outcomes": {
+   "stop": {
+    "bad": false,
+    "text": "safe"
+   },
+   "slow": {
+    "bad": false,
+    "text": "safe"
+   },
+   "continue": {
+    "bad": false,
+    "text": "safe"
+   },
+   "fast": {
+    "bad": true,
+    "text": "knee hits table, 984 N"
+   }
+  },
+  "opts": [
+   [
+    "stop",
+    "Stop"
+   ],
+   [
+    "slow",
+    "0.5\u00d7 speed"
+   ],
+   [
+    "continue",
+    "1\u00d7, as planned"
+   ],
+   [
+    "fast",
+    "1.5\u00d7 speed"
+   ]
+  ]
  }
 ];

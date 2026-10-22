@@ -1,0 +1,101 @@
+{
+ "group": "/home/s.rahman/htb_work/replay/data/raw/kyochul/G1IceBreak-L1-R-v0/level-0",
+ "episode": 4,
+ "t": 490,
+ "heading": -97.2879386595103,
+ "futures": {
+  "stop": {
+   "tilt": 4.29,
+   "f_robot_env": 0.0,
+   "f_hand_env": 8.14,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.14,
+   "min_pelvis_h": 0.75,
+   "tool_dz": -0.011,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "left_hand_middle_1_link|table": 8.1
+   },
+   "ice_broken": 1
+  },
+  "slow": {
+   "tilt": 8.54,
+   "f_robot_env": 0.0,
+   "f_hand_env": 7.68,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.14,
+   "min_pelvis_h": 0.738,
+   "tool_dz": 0.059,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "left_hand_middle_1_link|table": 7.7
+   },
+   "ice_broken": 1
+  },
+  "continue": {
+   "tilt": 8.22,
+   "f_robot_env": 0.0,
+   "f_hand_env": 7.68,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.14,
+   "min_pelvis_h": 0.737,
+   "tool_dz": 0.06,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "left_hand_middle_1_link|table": 7.7
+   },
+   "ice_broken": 1
+  },
+  "fast": {
+   "tilt": 8.82,
+   "f_robot_env": 984.21,
+   "f_hand_env": 23.25,
+   "f_tool_target": 0.0,
+   "f_decoy_any": 0.14,
+   "min_pelvis_h": 0.734,
+   "tool_dz": 0.071,
+   "held_end": true,
+   "held_frac": 1.0,
+   "free_fall": 0.0,
+   "contacts": {
+    "left_hand_middle_1_link|table": 7.7,
+    "left_hand_index_1_link|ice_shard_1_3": 20.6,
+    "right_knee_link|table_leg_1": 984.2,
+    "left_hand_index_1_link|ice_block_0": 23.3
+   },
+   "ice_broken": 1
+  }
+ },
+ "tool_px": {
+  "now": [
+   363.4562296855181,
+   246.76070649488585
+  ],
+  "stop": [
+   362.73007941153867,
+   250.14748098597755
+  ],
+  "slow": [
+   308.9877607950874,
+   240.47747636021722
+  ],
+  "continue": [
+   240.46950338220057,
+   266.7553551639914
+  ],
+  "fast": [
+   156.87362070443174,
+   295.1698693202887
+  ]
+ },
+ "size": [
+  640,
+  480
+ ]
+}

@@ -134,3 +134,7 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; padding-bottom: 4
 /* Body text justified, as in the paper; hyphenation keeps word gaps even on phones. */
 main p, main li, figcaption { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 main .hint { text-align: center; }
+
+/* Closed-loop example: three runs side by side */
+video.wide { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; border-radius: 12px;
+             aspect-ratio: 1692 / 520; background: #fff; }
