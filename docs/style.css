@@ -139,3 +139,4 @@ main .hint { text-align: center; }
 video.wide { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; border-radius: 12px;
              aspect-ratio: 1692 / 520; background: #fff; }
 .chip.late { color: #9a5b00; background: #fdf3e1; white-space: normal; }
+.venue { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--accent); background: #eef3fd; border: 1px solid #d3e0f8; border-radius: 999px; padding: 4px 14px; margin: 0 0 18px; }

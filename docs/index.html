@@ -3,189 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Look Before You Stop</title>
-<meta name="description" content="Action-conditioned safe-stoppability for humanoid tool use: the safe intervention depends on what the policy is about to do.">
+<title>Imagine Before You Stop</title>
+<meta name="description" content="Imagine Before You Stop: onboard plan imagination for humanoid safety. Rolling the policy's plan forward inside a map from the robot's own depth sensors predicts collisions far better and interrupts the robot far less.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202610230151">
+<link rel="stylesheet" href="style.css?v=202611300001">
 </head>
 <body>
 
 <header class="hero">
-  <h1>Look Before You Stop</h1>
-  <p class="subtitle">Action&#8209;Conditioned Safe&#8209;Stoppability for Humanoid Tool Use</p>
+  <p class="venue">IEEE-RAS Humanoids 2026 Workshop &middot; From Capability to Assurance: Trustworthy Humanoid Systems &middot; Poster</p>
+  <h1>Imagine Before You Stop</h1>
+  <p class="subtitle">Onboard Plan Imagination for Humanoid Safety</p>
   <p class="authors">
-    <span><a href="https://promit7473.github.io/">Meraj Hossain Promit</a><sup>1</sup></span>
-    <span><a href="https://hiratrahi.com/">Hirat Rahman Rahi</a><sup>2</sup></span>
+    <span><a href="https://promit7473.github.io/">Meraj Hossain Promit</a><sup>1,&sect;</sup></span>
+    <span><a href="https://hiratrahi.com/">Hirat Rahman Rahi</a><sup>2,&sect;</sup></span>
     <span><a href="https://scholar.google.com/citations?user=j8XhiIEAAAAJ&amp;hl=en">Sejuti Rahman</a><sup>3</sup></span>
   </p>
   <p class="affils">
     <span><sup>1</sup>University of Dhaka, Bangladesh</span>
     <span><sup>2</sup>Illinois Wesleyan University, USA</span>
     <span><sup>3</sup>New Uzbekistan University, Uzbekistan</span>
+    <span><sup>&sect;</sup>Equal contribution</span>
   </p>
   <div class="buttons">
-    <span class="btn soon" title="Coming soon">Paper <em>soon</em></span>
-    <span class="btn soon" title="Coming soon">arXiv <em>soon</em></span>
-    <span class="btn soon" title="Coming soon">Code <em>soon</em></span>
+    <a class="btn" href="Imagine_Before_You_Stop.pdf">Paper (PDF)</a>
     <a class="btn" href="#examples">Videos</a>
+    <a class="btn" href="#bibtex">BibTeX</a>
   </div>
 </header>
 
 <main>
 
 <section class="teaser">
-  <div id="teaser-grid"></div>
-  <p class="hint">All four futures start from the identical simulator state: 1 s shared lead-in, then the 2 s window
-  the paper labels. A red bar names the hazard and its peak force; the red frame marks the moments it lasts.</p>
-  <p class="caption"><b>Same state, different futures.</b> A Unitree G1 holds a hammer at a table while the
-  policy's next action chunk starts walking forward. Continuing drives the hip into the table (279 N).
-  Freezing only the legs keeps the arms working and is safe; slowing stops just short of the table edge within the
-  window; stopping is safe but stalls the task. A monitor that only reads the
-  current state cannot tell these apart; a monitor that also reads the planned chunk can.</p>
+  <figure><img src="figures/fig_teaser.webp?v=202611300001" alt="One state, four intervention options" loading="eager">
+  <figcaption><b>One state, four intervention options.</b> (a) A simulated Unitree G1 holds a hammer; its next 2 s of
+  plan walk it into the table. (b) From the same state, following the plan presses the hip into the table; slowing,
+  holding the legs or stopping does not. (c) Imagine's calibrated risks, from a model that never saw this operator: it
+  flags the plan and picks hold legs, which avoids the contact and keeps the arms working.</figcaption></figure>
 </section>
 
 <section>
-  <h2>TL;DR</h2>
-  <p>Runtime assurance for humanoids usually asks one question of the current state: <i>can the robot still stop
-  safely?</i> For a humanoid holding and swinging a tool, the answer also depends on <i>what the policy is about to do</i>.
-  We rebuild recorded scenes exactly, branch the simulator bit-exactly, and simulate continuing, stopping, slowing,
-  speeding up, or freezing the legs from the same state. We then learn a plan-conditioned safety critic that chooses the
-  least disruptive safe intervention, and a speed governor that sets how fast to execute each plan.</p>
+  <h2>Abstract</h2>
+  <p>A humanoid using a tool works centimetres from tables, so a safety monitor that sees only the current clearance
+  cannot tell a useful reach from a plan that drives the hip into the table edge. We present <b>Imagine</b>, a monitor
+  that turns the policy's action chunk into its geometric consequences: it rolls the whole body and the held tool forward
+  under the plan and three graded alternatives (slow, hold the legs, stop) inside a map built from onboard depth, and
+  learns a calibrated risk for each option from simulated outcomes. On scenes with moved tables it never saw, Imagine
+  predicts hazards with 0.836 AUROC, against 0.694 for current clearance, 0.630 for the robot state and 0.607 for the raw
+  commands given to the same classifier, so the gain comes from the imagined geometry. A single head camera reaches
+  0.833. At an equal unsafe rate it interrupts the robot in 26% of decisions instead of 66%. On roll-outs of the ACT
+  policy itself it ranks body-contact hazards at 0.896 AUROC, and a 50 Hz standoff filter on a head-camera map cuts the
+  policy's unsafe episodes from 29.6% to 19.0%.</p>
   <div class="stats">
-    <div class="stat"><span class="num">25.1%</span><span class="lbl">of states where the safe action depends on the plan</span></div>
-    <div class="stat"><span class="num">0.66 &rarr; 0.78</span><span class="lbl">AUROC for &ldquo;is continuing safe?&rdquo;, state-only &rarr; plan-aware</span></div>
-    <div class="stat"><span class="num">18.9% &rarr; 6.0%</span><span class="lbl">full stops once freezing the legs is allowed, at lower risk</span></div>
-    <div class="stat"><span class="num">7.9 ms</span><span class="lbl">per decision on one CPU core, vs. a 0.5 s chunk</span></div>
+    <div class="stat"><span class="num">0.836</span><span class="lbl">AUROC for a hazard within 2 s, against 0.694 for the current clearance</span></div>
+    <div class="stat"><span class="num">26% vs 66%</span><span class="lbl">decisions interrupted at the same unsafe rate</span></div>
+    <div class="stat"><span class="num">0.896</span><span class="lbl">body-contact AUROC on the policy's own plans</span></div>
+    <div class="stat"><span class="num">29.6% &rarr; 19.0%</span><span class="lbl">unsafe episodes in closed loop with the onboard-map standoff filter</span></div>
   </div>
 </section>
 
 <section>
   <h2>Method</h2>
-  <figure><img src="figures/fig_method.webp" alt="Method overview" loading="lazy">
-  <figcaption><b>(1) Counterfactual data engine.</b> From each human demonstration we rebuild the exact recorded scene,
-  replay it through the frozen whole-body controller, and at branch points restore a bit-exact snapshot and execute
-  the planned chunk as planned, without its walking command, at half speed, held, or at four further speeds. Hazards
-  within 2 s give the labels. <b>(2) Plan-conditioned safety critic</b> fit on held-out operators; the baseline reads
-  the state only. <b>(3) Runtime:</b> the critic reads the state and the chunk proposed by the frozen policy and either
-  picks the least disruptive safe intervention or sets the execution speed.</figcaption></figure>
+  <figure><img src="figures/fig_method.webp?v=202611300001" alt="Method overview" loading="lazy">
+  <figcaption><b>Imagine at the state above.</b> Onboard depth and LiDAR form a 2 cm distance grid. The plan and each
+  graded alternative are rolled forward kinematically, and the swept clearance of every body group, with the robot state,
+  feeds each option's calibrated risk model; a rule chooses the least disruptive safe option (here: hold legs). All values
+  shown are real outputs.</figcaption></figure>
   <ul class="facts">
-    <li><b>Robot and stack:</b> Unitree G1 (43 DoF with Dex3 hands) in MuJoCo, GR00T decoupled whole-body control, HumanoidToolBench tasks (BallMove, BallRetrieve, IceBreak).</li>
-    <li><b>Data:</b> 9,259 tool-in-hand branch points from 160 demonstrations of 8 operators, every intervention simulated from the identical state.</li>
-    <li><b>Hazards:</b> a non-hand link or a hand pressing on the environment with more than 100 N, pelvis tilt above 15&deg; or height below 0.55 m, or the tool dropped.</li>
+    <li><b>Robot and stack:</b> Unitree G1 with dexterous hands in MuJoCo, a learned whole-body controller, HumanoidToolBench tasks (IceBreak, BallMove, BallRetrieve), the benchmark's released ACT policy.</li>
+    <li><b>Sensing:</b> simulated encoders, IMU, head and wrist depth cameras and LiDAR with noise models; the robot removes its own body from the depth.</li>
+    <li><b>Hazards:</b> body or hand contact above 100 N, tilt beyond 15&deg;, pelvis below 0.55 m, or a tool drop, within 2 s.</li>
   </ul>
-</section>
-
-<section id="examples">
-  <h2>More examples</h2>
-  <p class="lead">Each example starts from one recorded state. The four futures share the same lead-in and then diverge;
-  labels show the simulated outcome within the paper's 2 s window.</p>
-  <div id="examples-list"></div>
 </section>
 
 <section id="results">
-  <h2>Does reading the plan help?</h2>
-  <figure><img src="figures/fig_results.webp" alt="Held-out AUROC and unsafe outcomes" loading="lazy">
-  <figcaption><b>Reading the plan helps on held-out operators.</b> (a) AUROC per intervention, fold means and the four
-  folds. (b) Unsafe futures as the decision threshold varies; lower is better. Freezing the legs lowers it further;
-  the oracle knows every outcome and bounds what any monitor can reach.</figcaption></figure>
-  <figure class="narrow"><img src="figures/fig_insight.webp" alt="Where the plan matters" loading="lazy">
-    <figcaption><b>Where it matters.</b> The gain comes from plans that start walking: the dominant hazard is the
-    robot's own hips and pelvis striking furniture while the arms work.</figcaption></figure>
-  <ul class="soon-list">
-    <li><b>Same state, different plans.</b> From the identical state we keep the arm plan and only edit the walking
-    command. In 40.2% of 9,259 states the outcome depends on which plan runs. A state-only monitor cannot tell these
-    plans apart; the plan-aware critic, trained only on demonstrated plans of other operators, ranks the unsafe plan
-    as riskier in 89.8% of 17,385 such pairs, and the plan it rates safest is safe in 93.5% of states (random plan: 67.9%).</li>
-    <li><b>Scene-aware look-ahead.</b> Adding the distance from the hips, knees, pelvis and torso to nearby obstacles
-    barely helps a state-only monitor (AUROC 0.65 &rarr; 0.68). Adding how far the planned walk moves the body towards
-    them does (0.83), and with the full plan the critic reaches 0.85: what predicts a hazard is where the plan takes
-    the body relative to its surroundings.</li>
-    <li><b>Putting it together.</b> A monitor that reads the plan and the scene and may freeze the legs leaves 19.6% of
-    futures unsafe at the oracle's intervention rate, against 23.5% for the plan-aware stop/slow monitor: 3.9 points
-    fewer (95% CI 2.7&ndash;5.2), closing a third of the gap to the oracle, with 9.8% instead of 18.9% full stops.
-    Given the same freeze-legs option, a state-only monitor reaches only 25.9% (plan-aware: 20.6%): the gain from
-    reading the plan remains.</li>
-    <li><b>What it still misses.</b> In 12.2% of states no option is safe. The avoidable failures that remain are
-    mostly missed alarms, 82% of them occur while the plan walks, and they are mainly body contacts with furniture
-    or a dropped tool: the remaining error lies where the plan carries the body through clutter.</li>
-    <li><b>Per-operator calibration.</b> Calibrating the alarm threshold on each operator's own first demonstrations
-    lowers the worst operator's missed-hazard rate from 38.7% to 30.2% at a 10% target; operators still drift between
-    early and late demonstrations.</li>
-  </ul>
+  <h2>Results</h2>
+  <figure><img src="figures/fig_imagine_vs_read.webp?v=202611300001" alt="AUROC per monitor" loading="lazy">
+  <figcaption><b>Imagining against reading the plan.</b> Continue AUROC of each monitor with the same classifier, folds
+  and labels: Imagine is highest in every setting, and appending the raw commands brings no measurable gain.</figcaption></figure>
+  <figure><img src="figures/fig_economy.webp?v=202611300001" alt="Intervention economy" loading="lazy">
+  <figcaption><b>Intervention economy.</b> Unsafe outcomes against the share of decisions with an intervention, over
+  the price sweep. Lower left is better: Imagine reaches the same unsafe rates with far fewer interventions.</figcaption></figure>
 </section>
 
-<section>
-  <h2>Monitor in the loop</h2>
-  <figure class="narrow"><img src="figures/fig_closed_loop.webp" alt="Closed loop" loading="lazy">
-    <figcaption><b>Closed loop.</b> Hazard time against the share of the demonstration executed, with the monitor in
-    the loop at every chunk boundary.</figcaption></figure>
-  <p>With the monitor deciding at every chunk boundary (continue, slow down, or stop), hazard time drops from 1.49&nbsp;s
-  to 0.73&ndash;1.11&nbsp;s per episode while 72&ndash;84% of the demonstration is still executed. At matched progress
-  the look-ahead monitor beats the speed heuristic and, except at the highest threshold, the state-only monitor.
-  Monitors trained only on human demonstrations also read the plans of a learned policy (ACT): the AUROC for
-  continuing rises from 0.76 to 0.82.</p>
+<section id="examples">
+  <h2>Same state, different futures</h2>
+  <p class="lead">Each example starts from one recorded state and simulates the four options; labels show the simulated
+  outcome. These branches are how the training labels are made.</p>
+  <div id="examples-list"></div>
 </section>
 
-<section>
-  <h2>Learned speed governor</h2>
-  <div class="example">
-    <div class="meta"><h3>Speed alone changes the outcome</h3><span class="src">IceBreak, hammer</span></div>
-    <div id="speed-grid"></div>
-    <p class="what">The same plan from the same state at four speeds: as planned it is safe, but run 1.5&times; faster
-    it drives the robot into the table. The governor learns which plans can be sped up and which must be slowed.</p>
-  </div>
-  <figure><img src="figures/fig_governor.webp" alt="Learned speed governor" loading="lazy">
-  <figcaption><b>Learned speed governor.</b> Viewing the monitor as a safety critic over speed factors gives a governor
-  that runs safe plans faster and slows or stops the risky ones. (a) One decision per state. (b) In closed loop,
-  never faster than the demonstration. (c) After retraining the critics on the states the governor itself visits.</figcaption></figure>
-  <div class="example">
-    <div class="meta"><h3>Governor in the loop: one example episode</h3><span class="src">BallRetrieve, never faster than the demonstration</span></div>
-    <video class="wide observe" autoplay loop muted playsinline preload="auto" poster="videos/closed_loop.jpg?v=202610230151" src="videos/closed_loop.mp4?v=202610230151"></video>
-    <p class="what">The same recorded episode three times. Without a monitor the hip presses into the table for 7.0&nbsp;s;
-    the state-only governor slows down but still makes contact (1.9&nbsp;s); the plan-aware governor slows and then stops
-    before contact. This is one illustrative episode, not a summary: across all episodes the difference is given below.</p>
-  </div>
-  <p class="note">We report ties too. In closed loop the plan-aware governor has less hazard time than the state-only
-  one in every comparison, but not significantly (e.g. &minus;0.16&nbsp;s per episode, 95% CI [&minus;0.43, +0.10], after
-  retraining). After retraining it causes significantly fewer hazard events (&minus;0.92 per episode, CI
-  [&minus;1.79, &minus;0.21]). A governor that may slow down but never stop does not replace stopping.</p>
-  <ul class="soon-list">
-    <li><b>Learning from its own interventions.</b> We branch 1,288 states the governor
-    itself visits at every speed and retrain both critics (one round of DAgger-style aggregation). With the speed capped
-    at the demonstrated one and a protocol fixed before the run, the retrained plan-aware governor then causes 0.92
-    fewer hazard events per episode (95% CI 0.21&ndash;1.79) and 0.16 s less hazard time (not yet significant).</li>
-    <li><b>Why the closed-loop gain is small.</b> On the states the governor itself visits, where every speed is
-    simulated, the plan-aware critic still picks 4.5 points fewer unsafe speeds (95% CI 3.1&ndash;6.3). The limit is the
-    replayed plan: a plan that walks into furniture still does so after slowing, so a safer speed only delays the hazard
-    unless the governor stops.</li>
-    <li><b>With a policy that re-plans.</b> Replayed demonstrations keep walking into furniture however much the governor
-    slows them. So we hand control to a learned policy (ACT) once the tool is held and let it re-plan every chunk from
-    wherever the robot actually is. On 134 episodes the plan-aware governor's hazard time is again on par with the
-    state-only one (&minus;0.08&nbsp;s, not significant), but at the same setting it carries out 10&ndash;19 points more
-    of the policy's plan (every 95% CI above zero) and ends far fewer runs in a stop (16% vs. 36%): it is less
-    disruptive at no measurable cost in safety.</li>
-    <li><b>Re-planning from hazardous states.</b> Most of those episodes are calm, so we ran a second test, with its
-    analysis fixed before it ran: ACT takes over at the first state of each demonstration where continuing the
-    demonstrated plan was unsafe (145 episodes). There the plan-aware governor has significantly less hazard time
-    than the state-only one at the same progress (&minus;0.11&nbsp;s per episode, 95% CI [&minus;0.20, &minus;0.04])
-    and carries out 4&ndash;10 points more of the plan.</li>
-  </ul>
-</section>
-
-<section>
+<section id="bibtex">
   <h2>BibTeX</h2>
-  <pre class="bib">Coming soon.</pre>
+  <pre class="bib">@inproceedings{promit2026imagine,
+  title     = {Imagine Before You Stop: Onboard Plan Imagination for Humanoid Safety},
+  author    = {Promit, Meraj Hossain and Rahi, Hirat Rahman and Rahman, Sejuti},
+  booktitle = {IEEE-RAS Humanoids 2026 Workshop: From Capability to Assurance: Trustworthy Humanoid Systems},
+  year      = {2026}
+}</pre>
 </section>
 
 </main>
 
 <footer>
-  <p>All results in simulation (MuJoCo). Paper, code and BibTeX coming soon.</p>
+  <p>This research used the GPU computing resources of the IDROCK AI Lab at New Uzbekistan University (Tashkent, Uzbekistan).</p>
 </footer>
 
-<script src="examples.js?v=202610230151"></script>
-<script src="player.js?v=202610230151"></script>
+<script src="examples.js?v=202611300001"></script>
+<script src="player.js?v=202611300001"></script>
 </body>
 </html>

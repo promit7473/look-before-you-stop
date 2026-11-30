@@ -22,7 +22,8 @@
   }
 
   const teaser = window.EXAMPLES.find((e) => e.dir === "teaser");
-  document.getElementById("teaser-grid").appendChild(quad(teaser));
+  const tg = document.getElementById("teaser-grid");
+  if (teaser && tg) tg.appendChild(quad(teaser));
 
   const speed = window.EXAMPLES.find((e) => e.dir === "speed");
   const sg = document.getElementById("speed-grid");
