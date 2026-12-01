@@ -32,6 +32,8 @@ main, .hero, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   background: var(--ink); color: #fff; font-weight: 500; font-size: 0.95rem;
 }
 .btn:hover { text-decoration: none; background: #000; }
+.btn.primary { background: var(--accent); }
+.btn.primary:hover { background: #1d4f91; }
 .btn.soon { background: var(--soft); color: var(--mute); border: 1px solid var(--line); cursor: default; }
 .btn em { font-style: normal; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
   background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; }
@@ -140,3 +142,8 @@ video.wide { display: block; width: 100%; max-width: 1000px; height: auto; margi
              aspect-ratio: 1692 / 520; background: #fff; }
 .chip.late { color: #9a5b00; background: #fdf3e1; white-space: normal; }
 .venue { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--accent); background: #eef3fd; border: 1px solid #d3e0f8; border-radius: 999px; padding: 4px 14px; margin: 0 0 18px; }
+
+/* 2-minute workshop presentation video */
+section.overview-video { margin-top: 34px; margin-bottom: 40px; }
+.video-frame { max-width: 900px; margin: 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08); background: #000; }
+.video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
